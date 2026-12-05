@@ -1,0 +1,27 @@
+{
+  "case_id": "T06",
+  "utc_start": "2026-12-05T22:03:45.505145+00:00",
+  "utc_end": "2026-12-05T22:03:45.524135+00:00",
+  "before_http_status": 200,
+  "before": {
+    "hostname": "lab-router-a",
+    "mtu": 1500,
+    "enabled": true
+  },
+  "sent": {
+    "hostname": "lab-router-a",
+    "mtu": 575,
+    "enabled": true
+  },
+  "put_http_status": 400,
+  "put_error_tags": [
+    "invalid-value"
+  ],
+  "get_http_status": 200,
+  "after": {
+    "hostname": "lab-router-a",
+    "mtu": 1500,
+    "enabled": true
+  },
+  "confirmed": true
+}

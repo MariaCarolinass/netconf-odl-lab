@@ -1,0 +1,7 @@
+run_id,utc_timestamp,case_id,iteration,operation,http_status,elapsed_ms,expected_value,observed_value,success,error_category
+20261205T220344Z-fase4,2026-12-05T22:03:44.120168+00:00,T04,1,PUT,201,56.78877,"{""enabled"": true, ""hostname"": ""lab-router-a"", ""mtu"": 1500}",,1,
+20261205T220344Z-fase4,2026-12-05T22:03:44.177113+00:00,T05,1,GET,200,17.219199,"{""enabled"": true, ""hostname"": ""lab-router-a"", ""mtu"": 1500}","{""enabled"": true, ""hostname"": ""lab-router-a"", ""mtu"": 1500}",1,
+20261205T220344Z-fase4,2026-12-05T22:03:44.194546+00:00,T04,2,PUT,204,31.123084,"{""enabled"": true, ""hostname"": ""lab-router-b"", ""mtu"": 1500}",,1,
+20261205T220344Z-fase4,2026-12-05T22:03:44.225803+00:00,T05,2,GET,200,10.828784,"{""enabled"": true, ""hostname"": ""lab-router-b"", ""mtu"": 1500}","{""enabled"": true, ""hostname"": ""lab-router-b"", ""mtu"": 1500}",1,
+20261205T220344Z-fase4,2026-12-05T22:03:44.236789+00:00,T04,3,PUT,204,32.292313,"{""enabled"": true, ""hostname"": ""lab-router-a"", ""mtu"": 1500}",,1,
+20261205T220344Z-fase4,2026-12-05T22:03:44.269189+00:00,T05,3,GET,200,11.294162,"{""enabled"": true, ""hostname"": ""lab-router-a"", ""mtu"": 1500}","{""enabled"": true, ""hostname"": ""lab-router-a"", ""mtu"": 1500}",1,

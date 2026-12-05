@@ -41,15 +41,41 @@ rtk mkdir "$run_dir" && (
 
 O script usa `urllib.request` da biblioteca padrão. Cada requisição tem tempo limite de 10 segundos. O cliente restringe a URL ao loopback, ignora proxies, rejeita redirecionamentos e termina com código diferente de zero em caso de falha ou divergência. Use `--node-id` para outro nó e `ODL_BASE_URL` se o endereço RESTCONF local for diferente.
 
-## Medição (após MVP)
-- Realizar 3 ciclos de aquecimento não contabilizados, depois 30 ciclos de PUT e GET sequenciais; alternar hostname entre A e B. Cada operação gera uma linha. Sem paralelismo e sem retries silenciosos. Se interromper, informar N real.
-- Usar `time.perf_counter()` para medir round-trip HTTP local, em ms. Não chamar essa métrica de latência NETCONF pura; inclui ODL, API e simulador.
-- Reportar N, sucessos, falhas, taxa de sucesso, mediana e média de latência de operações bem-sucedidas; p95 opcional com método explícito. Não excluir falhas da taxa de sucesso. Consistência: leituras confirmadas / ciclos tentados. Se GET não for realizado, registrar motivo e ciclo incompleto.
-- Para conexão: tempo observado entre registro e primeira resposta connected, com intervalo de polling informado; opcional. Não confundir com duração do handshake SSH isolado.
-- T06 é separado dos ciclos válidos; erro RESTCONF/YANG no controlador não comprova rejeição pelo servidor NETCONF. Se o simples datastore aceitar o dado, registrar comportamento, não inventar validação.
+## Medição da Fase 4
+
+- A coleta usa 3 ciclos de aquecimento e 30 ciclos medidos, com um PUT seguido de um GET por ciclo e hostname alternado entre A e B. O CSV registra cada operação e sua confirmação. O aquecimento tem CSV próprio. A coleta é sequencial, sem novas tentativas automáticas.
+- `time.perf_counter()` mede em milissegundos o tempo entre o início da chamada do cliente HTTP e o fim da leitura da resposta. Esse percurso inclui RESTCONF, processamento no ODL e o simulador.
+- A taxa de sucesso divide as operações bem-sucedidas pelas efetivamente tentadas. Se um PUT falhar, o GET correspondente fica marcado como ignorado e o ciclo como incompleto. A consistência divide os ciclos confirmados pelos tentados. Média, mediana e p95 usam as latências das operações bem-sucedidas. O p95 adota o posto `ceil(0,95 × N)` na amostra ordenada.
+- O caso T06 vem após o benchmark. O cliente lê a configuração, envia `mtu=575` e lê novamente para verificar a preservação do valor anterior. A correlação com os RPCs no Testtool determina se houve encaminhamento de escrita.
+
+### Reproduzir a Fase 4
+
+Com o nó conectado conforme o [guia do ambiente](AMBIENTE.md#fase-2--testtool-sessão-ssh-e-mount), execute a coleta em um diretório novo.
+
+```bash
+run_dir="results/$(rtk date -u +%Y%m%dT%H%M%SZ)-fase4"
+(
+  read -rp 'Usuário local do ODL: ' ODL_USERNAME
+  read -rsp 'Senha local do ODL: ' ODL_PASSWORD
+  printf '\n'
+  ODL_USERNAME="$ODL_USERNAME" ODL_PASSWORD="$ODL_PASSWORD" \
+    rtk python3 -m scripts.benchmark "$run_dir"
+)
+rtk python3 -m scripts.analyze "$run_dir"
+```
+
+Para gerar o PNG, use o ambiente local opcional com as versões fixadas em `requirements-plot.txt`.
+
+```bash
+rtk uv venv --python /usr/bin/python3 downloads/plot-venv
+rtk uv pip install --python downloads/plot-venv/bin/python -r requirements-plot.txt
+rtk downloads/plot-venv/bin/python -m scripts.analyze "$run_dir" --plot
+```
+
+Na execução registrada, os 30 ciclos foram confirmados. O OpenDaylight devolveu HTTP 400 com `invalid-value` no T06. O GET posterior confirmou `mtu=1500`, e o Testtool registrou apenas os dois `get-config` desse caso. [Resultados da Fase 4](../results/20261205T220344Z-fase4/observations.md)
 
 ## Evidências esperadas
-Criar `results/<run_id>/` somente para execuções reais, com `environment.md`, `metrics.csv`, `summary.json`, `observations.md`, logs sanitizados e gráficos opcionais. CSV proposto (apenas cabeçalho; não há dados coletados):
+Crie `results/<run_id>/` para cada execução real. Guarde `environment.md`, `metrics.csv`, `summary.json`, `observations.md`, logs sanitizados e gráficos opcionais. O CSV medido usa o cabeçalho abaixo.
 
 ```csv
 run_id,utc_timestamp,case_id,iteration,operation,http_status,elapsed_ms,expected_value,observed_value,success,error_category
