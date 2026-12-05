@@ -14,7 +14,7 @@ Como o OpenDaylight permite consultar e alterar remotamente a configuração de 
 |---|---|---|---|
 | 05–06/12 | 1 — Ambiente | Java, versões, ODL e RESTCONF acessível | [Validada](../results/20261205T214044Z-fase1/environment.md) |
 | 06–07/12 | 2 — Integração | Testtool, sessão SSH, mount conectado e modelo reconhecido | [Validada](../results/20261205T214821Z-fase2/environment.md) |
-| 07/12 | 3 — Experimento mínimo | Escrita válida seguida de leitura equivalente | Pendente |
+| 07/12 | 3 — Experimento mínimo | Escrita válida seguida de leitura equivalente | [Validada](../results/20261205T215632Z-fase3/environment.md) |
 | 08/12 | 4 — Avaliação | CSV, logs sanitizados, resumo e gráfico (se viável) | Pendente |
 | 08–09/12 | 5 — Slides | PDF de 24 slides 16:9 revisado, com referências e resultados | Pendente |
 | 10/12 | 6 — Entrega | Arquivo único submetido no SIGAA | Pendente |

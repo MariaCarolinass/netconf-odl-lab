@@ -1,0 +1,15 @@
+NETCONF Testtool 11.0.2 — 2026-12-05 (America/Fortaleza, UTC−03:00)
+Hora local e operação processada durante a sequência RESTCONF A/B
+18:56:32.991 get-config
+18:56:33.005 get-config
+18:56:33.012 lock
+18:56:33.017 edit-config
+18:56:33.021 commit
+18:56:33.025 unlock
+18:56:33.039 get-config
+18:56:33.057 get-config
+18:56:33.064 lock
+18:56:33.069 edit-config
+18:56:33.074 commit
+18:56:33.078 unlock
+18:56:33.085 get-config

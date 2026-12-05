@@ -1,0 +1,11 @@
+{
+  "utc_timestamp": "2026-12-05T21:58:11.232+00:00",
+  "peer": "127.0.0.1:17830",
+  "ssh_host_key_fingerprint": "SHA256:/zZH771w8oiFuVpJYpjJyBHIDslbvDpbhh/97zyORjY",
+  "session_id": "4",
+  "capability": "urn:lab:netconf:device?module=lab-device&revision=2026-12-05",
+  "rpc": "get-config",
+  "source": "running",
+  "message_id": "1",
+  "data_empty": true
+}
