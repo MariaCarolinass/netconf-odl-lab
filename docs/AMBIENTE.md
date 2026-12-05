@@ -5,7 +5,7 @@
 - Ubuntu 24.04.4 LTS (Noble), x86_64, OpenJDK Runtime 21.0.13.1 e Python 3.12.3. O compilador `javac` estava ausente do PATH. O runtime existente executou os artefatos da Fase 1 com sucesso.
 - 38 GiB de RAM, 31 GiB disponíveis, 4 GiB de swap e 67 GiB livres no sistema de arquivos do projeto. As portas 1099, 2550, 2830, 8101, 8181, 8182, 17830 e 44444 estavam livres antes da partida.
 - OpenDaylight Chromium SR1, distribuição `karaf-0.24.1` (Apache Karaf 4.4.11), e Testtool 11.0.2. A distribuição contém os descritores de `odl-netconf-topology` e `odl-restconf-nb` na versão **11.0.2**, que fundamenta a escolha do JAR da mesma versão. Os dois binários retornaram HTTP 200 em consultas HEAD e foram baixados e verificados. [Downloads Chromium](https://docs.opendaylight.org/en/stable-chromium/downloads.html) · [Requisito Java 21](https://docs.opendaylight.org/en/stable-chromium/release-notes/index.html) · [Notas NETCONF](https://docs.opendaylight.org/en/stable-chromium/release-notes/projects/netconf.html) · [Testtool no Maven Central](https://repo.maven.apache.org/maven2/org/opendaylight/netconf/netconf-testtool/11.0.2/)
-- Os três testes unitários passaram com `rtk python3 -m unittest discover -s tests -v`. O GET RESTCONF autenticado retornou HTTP 200 com `topology-netconf` presente e zero nós. O GET sem credenciais retornou 401. O Testtool executou `--help`. A sessão SSH/NETCONF e o mount serão verificados na Fase 2. [Evidência da execução](../results/20261205T214044Z-fase1/environment.md)
+- Os três testes unitários passaram com `rtk python3 -m unittest discover -s tests -v`. O GET RESTCONF autenticado retornou HTTP 200 com `topology-netconf` presente e zero nós. O GET sem credenciais retornou 401. O Testtool executou `--help`. A Fase 1 terminou com a topologia vazia. [Evidência da execução](../results/20261205T214044Z-fase1/environment.md)
 
 ## Reproduzir a Fase 1
 
@@ -57,16 +57,20 @@ unset ODL_PASSWORD ODL_USERNAME
 
 A função consulta `GET /restconf/data/network-topology:network-topology/topology=topology-netconf?content=nonconfig` e imprime o status HTTP e os estados NETCONF filtrados. A Fase 1 usa essa função isoladamente porque `--check-services` também exige uma porta TCP do Testtool. Encerre o Karaf com `system:shutdown` no console ou `rtk ./bin/stop` na pasta extraída para uma execução em modo `server`. Confira o fechamento das portas com `rtk ss -lntup`.
 
-## Próxima etapa — Fase 2
+## Fase 2 — Testtool, sessão SSH e mount
 
-Na raiz do projeto, com o Karaf pronto e as portas verificadas, inicie um único simulador sobre SSH. As opções abaixo foram conferidas no `--help` do JAR 11.0.2. A partida e a sessão SSH ficam para a Fase 2.
+Na raiz do projeto, com o Karaf pronto e as portas verificadas, inicie um único simulador sobre SSH. As opções abaixo foram conferidas no `--help` do JAR 11.0.2. A partida, a sessão SSH e o mount foram validados em 05/12/2026. [Evidência da Fase 2](../results/20261205T214821Z-fase2/environment.md)
 
 ```bash
+rtk mkdir -p downloads/testtool-fase2/schemas
+rtk cp --update=none schemas/lab-device@2026-12-05.yang downloads/testtool-fase2/schemas/
 rtk java -jar downloads/netconf-testtool-11.0.2-executable.jar \
   --ip 127.0.0.1 --device-count 1 --starting-port 17830 --ssh true \
-  --schemas-dir "$PWD/schemas"
+  --schemas-dir "$PWD/downloads/testtool-fase2/schemas"
 ```
 
 Verifique o bind local, confirme a chave do host e consulte o subsistema com `rtk ssh -p 17830 -s usuario-do-lab@127.0.0.1 netconf`. Registre o `hello` e as capabilities do servidor. O Testtool pode aceitar qualquer senha. [Guia do Testtool](https://docs.opendaylight.org/projects/netconf/en/latest/testtool.html#verifying-testtool)
 
 Registre o nó via RESTCONF no recurso `topology=topology-netconf/node=17830-sim-device`, seguindo a seção de criação de conectores. A opção documentada de auto-registro usa `--controller-ip 127.0.0.1 --controller-port 8182 --generate-config-address 127.0.0.1` no comando de partida e depende da autenticação configurada no controlador. Se a conta de laboratório exigir credenciais diferentes das do auto-registro, use registro manual sem inserir a senha nos argumentos do processo. Consulte o nó com `?content=nonconfig` até obter `connection-status=connected`, com prazo definido, e confirme que o mount reconhece `lab-device`. Guarde os estados e capabilities filtrados. `rtk python3 scripts/preflight.py --check-services` verifica RESTCONF e o alcance TCP, enquanto o `hello` e o estado do mount confirmam a sessão. [Criação de conectores](https://docs.opendaylight.org/projects/netconf/en/stable/user-guide.html#spawning-new-netconf-connectors) · [Auto-registro do Testtool](https://docs.opendaylight.org/projects/netconf/en/latest/testtool.html#auto-connect-to-opendaylight)
+
+O Testtool 11.0.2 exporta modelos YANG internos para o diretório indicado em `--schemas-dir`. Use a cópia em `downloads/` para manter somente o modelo autoral versionado em `schemas/`. Na execução validada, o conector foi criado por `PUT`, com SSH e uma senha descartável para o simulador. A verificação do mount usou GET da raiz com `?content=config` e o RPC `ietf-netconf-monitoring:get-schema` com `identifier=lab-device` e `version=2026-12-05`. Compare o texto YANG retornado com o arquivo autoral. [RPC pelo mount](https://docs.opendaylight.org/projects/netconf/en/stable/user-guide.html#invoking-custom-rpc)
