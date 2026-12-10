@@ -16,7 +16,7 @@ Como o OpenDaylight permite consultar e alterar remotamente a configuração de 
 | 06–07/12 | 2 — Integração | Testtool, sessão SSH, mount conectado e modelo reconhecido | [Validada](../results/20261205T214821Z-fase2/environment.md) |
 | 07/12 | 3 — Experimento mínimo | Escrita válida seguida de leitura equivalente | [Validada](../results/20261205T215632Z-fase3/environment.md) |
 | 08/12 | 4 — Avaliação | CSV, logs sanitizados, resumo e gráfico | [Validada](../results/20261205T220344Z-fase4/observations.md) |
-| 08–09/12 | 5 — Slides | PDF de 24 slides 16:9 revisado, com referências e resultados | Pendente |
+| 08–09/12 | 5 — Slides | PDF de 24 slides 16:9 revisado, com referências e resultados | [Validada](../presentation/NETCONF_OpenDaylight_final.pdf) |
 
 ## Escopo e prioridades
 P0: conexão ODL–simulador, capabilities, leitura e escrita confirmada via mount point e registro do caminho completo. P1: erro de entrada, 30 ciclos sequenciais, estatística descritiva. P2: desconexão/reconexão, comparação direta com ncclient (opcional, nunca substitui ODL). Não incluir interface gráfica, múltiplos dispositivos, tráfego de dados, P4 ou Mininet sem necessidade demonstrada.
