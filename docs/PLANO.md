@@ -17,9 +17,6 @@ Como o OpenDaylight permite consultar e alterar remotamente a configuração de 
 | 07/12 | 3 — Experimento mínimo | Escrita válida seguida de leitura equivalente | [Validada](../results/20261205T215632Z-fase3/environment.md) |
 | 08/12 | 4 — Avaliação | CSV, logs sanitizados, resumo e gráfico | [Validada](../results/20261205T220344Z-fase4/observations.md) |
 | 08–09/12 | 5 — Slides | PDF de 24 slides 16:9 revisado, com referências e resultados | Pendente |
-| 10/12 | 6 — Entrega | Arquivo único submetido no SIGAA | Pendente |
-| 11–14/12 | 7 — Estudo | Simular respostas da arguição | Pendente |
-| 15/12 | Arguição | Domínio do conteúdo | Pendente |
 
 ## Escopo e prioridades
 P0: conexão ODL–simulador, capabilities, leitura e escrita confirmada via mount point e registro do caminho completo. P1: erro de entrada, 30 ciclos sequenciais, estatística descritiva. P2: desconexão/reconexão, comparação direta com ncclient (opcional, nunca substitui ODL). Não incluir interface gráfica, múltiplos dispositivos, tráfego de dados, P4 ou Mininet sem necessidade demonstrada.
@@ -36,6 +33,3 @@ P0: conexão ODL–simulador, capabilities, leitura e escrita confirmada via mou
 - Se o simulador não funcionar, avaliar Netopeer2 (documentação oficial do ODL), sem recomeçar toda a arquitetura.
 - Se o benchmark atrasar, preservar o experimento funcional e reduzir repetições, declarando N real.
 - Se ODL não conectar, documentar tentativa, erros e eventual demonstração NETCONF direta como parcial; não afirmar integração concluída.
-
-## Avaliação acadêmica
-Fundamentação teórica/padronização 20%; arquitetura/funcionamento 20%; integração ODL 20%; conclusões/análise crítica 10%; arguição 30%. Entrega obrigatória em PDF único, 20 a 25 slides, paisagem 16:9, somente SIGAA. Sem apresentação presencial.
